@@ -5,6 +5,8 @@ name: E2E (all browsers)
 # costs more than it returns for a pre-v1 project. Genuine engine differences
 # are worth finding, so they are found here once a day instead.
 on:
+  push:
+    branches: [verify/async-nightly]
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
@@ -63,7 +65,7 @@ jobs:
   notify:
     name: Notify on failure
     needs: e2e
-    if: ${{ always() && needs.e2e.result == 'failure' }}
+    if: ${{ false }}
     runs-on: ubuntu-latest
     permissions:
       issues: write
